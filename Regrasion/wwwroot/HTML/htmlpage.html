@@ -1,0 +1,297 @@
+﻿<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="utf-8" />
+    <title>דף הרשמה</title>
+
+    <!-- טעינת קובץ האימות ואתחול התאריכים ב-JavaScript -->
+    <script src="../js/JavaScript.js"></script>
+</head>
+<body onload="pageInitilize()">
+
+    <!-- טבלה עליונה: פריסה, לוגו, תפריט ניווט וכותרת העמוד -->
+    <table align="center" border="1"
+           style="width:75%" cellpadding="15">
+
+        <tr>
+            <!-- שורה ריקה שמגדירה פריסה של 16 עמודות לטבלה העליונה -->
+            <th colspan="16"></th>
+        </tr>
+
+        <tr>
+            <!-- שוליים שמאליים, לוגו, קישורים ושוליים ימניים -->
+            <th colspan="4" style="width:25%"></th>
+            <td colspan="4" style="width:25%">LOGO</td>
+            <td style="width:6.25%">צור קשר</td>
+            <td style="width:6.25%">תקנון</td>
+            <td style="width:6.25%">אודות</td>
+            <td style="width:6.25%">על הפרויקט</td>
+            <th colspan="4" style="width:25%"></th>
+        </tr>
+
+        <tr>
+            <!-- באנר כותרת דף ההרשמה -->
+            <td colspan="16"
+                align="center"
+                style="background-color: mediumpurple; color: white">
+                <h3>דף הרשמה</h3>
+            </td>
+        </tr>
+
+    </table>
+
+    <br />
+
+    <!-- action="submit.html" -  טופס הרשמה: דף היעד אם כל הבדיקות עוברות בהצלחה
+        onsubmit="return validate()" - מריץ את בדיקות התקינות; החזרת false עוצרת את השליחה -->
+    <form action="https://handasaim.co.il/" method="post"
+          onsubmit="return validate()">
+
+        <!--( טבלה ראשית המחולקת לשני חצאים 50% כל צד) -->
+        <table align="center" border="1"
+               style="width:75%" cellpadding="10">
+
+            <tr>
+
+                <!-- צד שמאל: טלפון, תאריך לידה, מגדר, תקנון וכפתור שליחה -->
+                <td width="50%">
+
+                    <table border="1" dir="rtl"
+                           width="100%" cellpadding="10">
+
+                        <!-- שורת טלפון נייד: קידומת + 7 ספרות -->
+                        <tr>
+                            <td><h4>טלפון:</h4></td>
+                            <td>
+                                <!-- רשימת קידומות נייד; ברירת מחדל 054 -->
+                                <select id="pref" name="pref">
+                                    <option value="050">050</option>
+                                    <option value="051">051</option>
+                                    <option value="052">052</option>
+                                    <option value="053">053</option>
+                                    <option value="054" selected>054</option>
+                                    <option value="055">055</option>
+                                    <option value="056">056</option>
+                                    <option value="057">057</option>
+                                    <option value="058">058</option>
+                                    <option value="059">059</option>
+                                </select>
+
+                                <!-- הזנת מספר נייד בן 7 ספרות ללא קידומת -->
+                                <input type="tel"
+                                       id="uMobile"
+                                       name="uMobile"
+                                       maxlength="7"
+                                       autocomplete="off"
+                                       placeholder="טלפון נייד" />
+
+                                <br />
+                                <!-- הודעת שגיאה עבור מספר הטלפון -->
+                                <span id="mobileError" style="color:red"></span>
+                            </td>
+                        </tr>
+
+                        <!-- שורת תאריך לידה: האפשרויות מתמלאות ומתעדכנות דינמית דרך JavaScript -->
+                        <tr>
+                            <td><h4>תאריך לידה:</h4></td>
+                            <td>
+
+                                <!-- בחירת יום מתמלאת אוטומטית לפי החודש והשנה -->
+                                <select id="day" name="day"></select>
+
+                                <!-- בחירת חודש מעדכנת את מספר הימים בשינוי -->
+                                <select id="month" name="month" onchange="dayInitilize()"></select>
+
+                                <!-- בחירת שנה ומעדכנת את מספר הימים  -->
+                                <select id="year" name="year" onchange="dayInitilize()"></select>
+
+                                <br />
+                                <!-- הודעת שגיאה עבור תאריך הלידה -->
+                                <span id="bDateError" style="color:red"></span>
+                            </td>
+                        </tr>
+
+                        <!-- שורת מגדר: הריבוע הקטן של המגדר מסומן ב-id="genderBox" להקפה באדום -->
+                        <tr>
+                            <td><h4>מגדר:</h4></td>
+                            <td>
+
+                                <!-- הריבוע הקטן של זכר ונקבה -->
+                                <table id="genderBox" border="1" cellpadding="5" dir="rtl">
+                                    <tr>
+                                        <td>
+                                            <input type="radio"
+                                                   id="male"
+                                                   name="gender"
+                                                   value="male" />
+                                        </td>
+
+                                        <td>
+                                            <label for="male">זכר</label>
+                                        </td>
+
+                                        <td>
+                                            <input type="radio"
+                                                   id="female"
+                                                   name="gender"
+                                                   value="female" />
+                                        </td>
+
+                                        <td>
+                                            <label for="female">נקבה</label>
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <br />
+                                <!-- הודעת שגיאה אם לא נבחר מגדר -->
+                                <span id="genderError" style="color:red"></span>
+                            </td>
+                        </tr>
+
+                        <!-- שורת אישור תקנון -->
+                        <tr>
+                            <td><h4>תקנון:</h4></td>
+                            <td>
+
+                                <!-- תיבת סימון חובה לאישור תנאי השימוש -->
+                                <input type="checkbox"
+                                       id="terms"
+                                       name="terms"
+                                       value="yes" />
+
+                                אני מאשר/ת את
+
+                                <a href="https://handasaim.co.il/students/terms">
+                                    תנאי השימוש
+                                </a>
+
+                                באתר
+
+                                <br />
+                                <!-- הודעת שגיאה עבור אישור התקנון -->
+                                <span id="termsError" style="color:red"></span>
+                            </td>
+                        </tr>
+
+                        <!-- שורת כפתור שליחת הטופס -->
+                        <tr>
+                            <td></td>
+                            <td>
+
+                                <input type="submit"
+                                       value="Submit"
+                                       style="background-color: mediumpurple; color: white; width: 100%; padding: 10px" />
+
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </td>
+
+                <!-- צד ימין: שם פרטי, שם משפחה, אימייל, סיסמה ואימות סיסמה -->
+                <td width="50%">
+
+                    <table border="1" dir="rtl"
+                           width="100%" cellpadding="10">
+
+                        <!-- שורת שם פרטי: הודעת השגיאה מופיעה מתחת לשדה באותו תא -->
+                        <tr>
+                            <td><h4>שם פרטי:</h4></td>
+                            <td>
+                                <input type="text"
+                                       id="fname"
+                                       name="fName"
+                                       maxlength="50"
+                                       autocomplete="off"
+                                       placeholder="שם פרטי" />
+                                <br />
+                                <span id="fnameError" style="color:red"></span>
+                            </td>
+                        </tr>
+
+                        <!-- שורת שם משפחה: הודעת השגיאה מופיעה מתחת לשדה באותו תא -->
+                        <tr>
+                            <td><h4>שם משפחה:</h4></td>
+                            <td>
+                                <input type="text"
+                                       id="lname"
+                                       name="lName"
+                                       maxlength="50"
+                                       autocomplete="off"
+                                       placeholder="שם משפחה" />
+                                <br />
+                                <span id="lnameError" style="color:red"></span>
+                            </td>
+                        </tr>
+
+                        <!-- שורת Email -->
+                        <tr>
+                            <td><h4>Email:</h4></td>
+                            <td>
+                                <input type="email"
+                                       id="Email"
+                                       name="Email"
+                                       maxlength="50"
+                                       autocomplete="off"
+                                       placeholder="Email" />
+                                <br />
+                                <span id="emailError" style="color:red"></span>
+                            </td>
+                        </tr>
+
+                        <!-- שורת סיסמה -->
+                        <tr>
+                            <td><h4>סיסמה:</h4></td>
+                            <td>
+
+                                <!-- שדה להזנת סיסמה מוסתרת כברירת מחדל -->
+                                <input type="password"
+                                       id="Password"
+                                       name="Password"
+                                       maxlength="50"
+                                       placeholder="סיסמה" />
+
+                                <br />
+
+                                <!-- החלפה בין הצגת הסיסמה כטקסט להסתרתה כנקודות -->
+                                <input type="checkbox"
+                                       onclick="document.getElementById('Password').type=this.checked?'text':'password'" />
+
+                                Show Password
+
+                                <br />
+                                <span id="passwordError" style="color:red"></span>
+                            </td>
+                        </tr>
+
+                        <!-- שורת אימות סיסמה -->
+                        <tr>
+                            <td><h4>אימות סיסמה:</h4></td>
+                            <td>
+
+                                <input type="password"
+                                       id="confirmPassword"
+                                       name="confirmPassword"
+                                       maxlength="50"
+                                       autocomplete="new-password"
+                                       placeholder="אימות סיסמה" />
+
+                                <br />
+                                <span id="confirmPasswordError" style="color:red"></span>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </form>
+
+</body>
+</html>
